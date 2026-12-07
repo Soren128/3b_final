@@ -1,0 +1,70 @@
+resultCreate,id = ModbusCreate('192.168.250.81', 502, 1)
+if resultCreate == 0 then
+  print("Create modbus master success!")
+else
+  print("Create modbus master failed, code:", resultCreate)
+end
+Sync()
+
+while 1 do
+Sync()
+if (GetHoldRegs(id,0,1,"U16")[1])==1 then
+  local points_pallet1 = {}
+  PalletCreate({P1,P14},{4},points_pallet1)
+Sync()
+for count = 1, math.floor(#points_pallet1) do
+  MovJ((InitialPose))
+  MovJ((P1))
+  MovL(RelPoint(points_pallet1[var_1],{30,0,0,0}))
+  RelMovL({0,0,-30,0})
+  RelMovL({0,0,30,0})
+  Sleep( math.ceil(1 * 1000) )
+  MovJ((InitialPose))
+Sync()
+
+if var_1==4 then
+  MovJ((P11))
+  MovL((P12))
+  MovL((P13))
+  MovL((P12))
+  MovJ((P11))
+end
+Sync()
+
+if var_1==3 then
+  MovJ((P8))
+  MovL((P9))
+  MovL((P10))
+  MovL((P9))
+  MovJ((P8))
+  var_1 = 4
+end
+Sync()
+
+if var_1==2 then
+  MovJ((P5))
+  MovL((P6))
+  MovL((P7))
+  MovL((P6))
+  MovJ((P5))
+  var_1 = 3
+end
+Sync()
+
+if var_1==1 then
+  MovJ((P2))
+  MovL((P3))
+  MovL((P4))
+  MovL((P3))
+  MovJ((P2))
+  var_1 = 2
+end
+  Sleep( math.ceil(2 * 1000) )
+  Sleep(50)
+end
+  var_1 = 1
+  MovJ((InitialPose))
+  MovJ((P1))
+  SetHoldRegs(id,0,1,{0},"U16")
+end
+Sync()
