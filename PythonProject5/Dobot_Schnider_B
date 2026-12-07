@@ -6,7 +6,7 @@ else
 end
 Sync()
 
-if (GetHoldRegs(id,0,1,"U16")[1])==1 then
+if (GetHoldRegs(id,0,1,"U16")[1])==1
   MovJ((P3))
   MovL((P4))
   DO(16,1)
