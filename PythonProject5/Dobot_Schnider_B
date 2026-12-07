@@ -6,8 +6,7 @@ else
 end
 Sync()
 
-
-if (GetHoldRegs(id,0,1,"U16")[1])==3 then
+if (GetHoldRegs(id,0,1,"U16")[1])==1 then
   MovJ((P3))
   MovL((P4))
   DO(16,1)
@@ -20,7 +19,7 @@ if (GetHoldRegs(id,0,1,"U16")[1])==3 then
   MovL((P5))
   MovJ((InitialPose))
   MovJ((P7))
-  SetHoldRegs(id,0,1,{4},"U16")
+  SetHoldRegs(id,0,1,{0},"U16")
 34 end
 35 Sleep(50)
 36 end
