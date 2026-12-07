@@ -1,7 +1,7 @@
 resultCreate,id = ModbusCreate('192.168.250.81', 502, 1)
 if resultCreate == 0 then
   print("Create modbus master success!")
-  else
+else
   print("Create modbus master failed, code:", resultCreate)
 end
 Sync()
