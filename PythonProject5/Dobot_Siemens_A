@@ -1,0 +1,21 @@
+resultCreate,id = ModbusCreate('192.168.250.81', 502, 1)
+if resultCreate == 0 then
+  print("Create modbus master success!")
+  else
+  print("Create modbus master failed, code:", resultCreate)
+end
+Sync()
+
+if (GetHoldRegs(id,0,1,"U16")[1])==3 then
+  MovJ((P19))
+  MovL((P20))
+  MovL((P19))
+  MovJ((P21))
+  MovL((P22))
+  MovL((P21))
+  MovJ((InitialPose))
+  MovJ((P1))
+  SetHoldRegs(id,0,1,{0},"U16")
+end
+Sleep(50)
+end
