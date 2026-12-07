@@ -6,7 +6,7 @@ else
 end
 Sync()
 
-10 if ((GetHoldRegs(id,0,1,"U16")[1])==1)
+if ((GetHoldRegs(id,0,1,"U16")[1])==1)
    MovJ((P1))
    MovL((P2))
    Sleep( math.ceil(2 * 1000) )
