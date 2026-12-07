@@ -13,6 +13,6 @@ if ((GetHoldRegs(id,0,1,"U16")[1])==1)
    MovL((P1))
    MovJ((InitialPose))
    MovJ((P7))
-   SetHoldRegs(id,0,1,{5},"U16")
+   SetHoldRegs(id,0,1,{0},"U16")
 end
 Sync()
